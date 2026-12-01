@@ -1,0 +1,25 @@
+name: Build Windows PGSD launcher
+on:
+  push:
+    paths:
+      - "windows/**"
+      - ".github/workflows/windows-launcher.yml"
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build a portable Windows executable
+        run: dotnet publish windows/PGSDLmsLauncher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/windows
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Perkuliahan-PGSD-Windows
+          path: publish/windows/PerkuliahanPGSD.exe
+          if-no-files-found: error

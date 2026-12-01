@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'id.umnalwashliyah.pgsd.lms'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'id.umnalwashliyah.pgsd.lms'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
